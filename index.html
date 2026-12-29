@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>محل النور للأدوات المنزلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4f1;
+    --surface:#ffffff;
+    --surface2:#e3efe9;
+    --ink:#12312b;
+    --muted:#5a716b;
+    --line:#d5e3dc;
+    --brand:#0c6b58;
+    --brand-dark:#084c3f;
+    --accent:#e8a33d;
+    --accent-ink:#5c3a05;
+    --wa:#1faa55;
+    --wa-dark:#178a44;
+    --chip:#ffffff;
+    --shadow:0 10px 30px rgba(8,76,63,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1a17;
+      --surface:#162622;
+      --surface2:#1d332d;
+      --ink:#edf6f2;
+      --muted:#a7beb6;
+      --line:#29423a;
+      --brand:#2dbb96;
+      --brand-dark:#0c6b58;
+      --accent:#f0b65a;
+      --accent-ink:#2a1c04;
+      --wa:#22b45e;
+      --wa-dark:#1a944d;
+      --chip:#162622;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* شريط النموذج */
+  .demo-bar{
+    background:var(--accent);color:var(--accent-ink);
+    text-align:center;font-weight:800;font-size:15px;
+    padding:9px 16px;
+  }
+  .demo-bar span{font-weight:600}
+
+  /* الترويسة */
+  header{
+    background:linear-gradient(160deg,var(--brand-dark),var(--brand) 70%);
+    color:#fff;
+    padding:34px 0 30px;
+    border-radius:0 0 32px 32px;
+  }
+  .shop-mark{
+    width:64px;height:64px;border-radius:18px;
+    background:rgba(255,255,255,.14);
+    border:1.5px solid rgba(255,255,255,.35);
+    display:grid;place-items:center;margin-bottom:16px;
+  }
+  .shop-mark svg{width:36px;height:36px;stroke:#fff}
+  h1{margin:0;font-size:clamp(30px,7vw,46px);font-weight:900;line-height:1.25}
+  .tagline{margin:8px 0 0;font-size:clamp(16px,4vw,19px);opacity:.92;max-width:560px}
+  .info-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .info-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.30);
+    color:#fff;border-radius:999px;padding:7px 16px;
+    font-weight:700;font-size:15px;
+  }
+  .info-chip svg{width:18px;height:18px;stroke:#fff;flex:none}
+  .badge{
+    display:inline-block;margin-top:18px;
+    background:#fff;color:var(--brand-dark);
+    font-weight:900;font-size:14px;
+    border-radius:999px;padding:5px 16px;
+  }
+
+  section{padding:30px 0 4px}
+  h2{margin:0 0 6px;font-size:clamp(22px,5.5vw,30px);font-weight:900;line-height:1.35}
+  .section-note{margin:0 0 18px;color:var(--muted);font-size:16px}
+
+  /* خطوات الطلب */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 14px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .step-num{
+    width:40px;height:40px;margin:0 auto 10px;border-radius:50%;
+    background:var(--surface2);color:var(--brand);
+    display:grid;place-items:center;font-weight:900;font-size:19px;
+  }
+  .step strong{display:block;font-size:16px;line-height:1.5}
+  .step p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+  @media (max-width:560px){
+    .steps{grid-template-columns:1fr}
+    .step{display:flex;align-items:center;gap:14px;text-align:right;padding:14px 16px}
+    .step-num{margin:0;flex:none}
+  }
+
+  /* المنتجات */
+  .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  }
+  @media (min-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+  }
+  .card-art{
+    height:128px;display:grid;place-items:center;
+  }
+  .card-art svg{width:72px;height:72px}
+  .art-1{background:#dcefe6}.art-2{background:#fdeeda}.art-3{background:#e2e9fb}.art-4{background:#fbe4e4}
+  .art-5{background:#e6f3d9}.art-6{background:#f3e8fb}.art-7{background:#dff2f2}.art-8{background:#fdf0d5}
+  @media (prefers-color-scheme: dark){
+    .art-1{background:#1d3a30}.art-2{background:#3d2f1a}.art-3{background:#232f4a}.art-4{background:#402626}
+    .art-5{background:#2a3d1e}.art-6{background:#352447}.art-7{background:#1c3838}.art-8{background:#3d3319}
+  }
+  .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{margin:0;font-size:17px;font-weight:800;line-height:1.5}
+  .price{margin:0;font-size:22px;font-weight:900;color:var(--brand);line-height:1.3}
+  .price small{font-size:14px;font-weight:700;color:var(--muted)}
+  .order-btn{
+    margin-top:auto;width:100%;
+    background:var(--wa);color:#fff;border:0;border-radius:14px;
+    font-size:16px;font-weight:800;padding:11px 10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .15s ease,transform .1s ease;
+  }
+  .order-btn:hover{background:var(--wa-dark)}
+  .order-btn:active{transform:scale(.98)}
+  .order-btn svg{width:20px;height:20px;fill:#fff;flex:none}
+  .order-btn.added{background:var(--brand-dark)}
+
+  /* ملاحظة النموذج */
+  .notice{
+    background:var(--surface);border:1.5px dashed var(--accent);
+    border-radius:var(--radius);padding:20px;
+  }
+  .notice strong{display:block;font-size:18px;margin-bottom:6px}
+  .notice p{margin:0;color:var(--muted);font-size:16px}
+
+  /* لمن يناسب */
+  .fits{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:720px){.fits{grid-template-columns:repeat(3,1fr)}}
+  .fit{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  }
+  .fit svg{width:34px;height:34px;stroke:var(--brand);margin-bottom:10px}
+  .fit strong{display:block;font-size:17px;margin-bottom:4px}
+  .fit p{margin:0;color:var(--muted);font-size:15px}
+
+  footer{
+    margin-top:34px;padding:24px 0 8px;
+    border-top:1px solid var(--line);
+    text-align:center;color:var(--muted);font-size:15px;
+  }
+  footer strong{color:var(--ink)}
+
+  /* زر واتساب الثابت */
+  .sticky-cta{
+    position:fixed;right:0;left:0;bottom:0;z-index:40;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(to top,var(--bg) 72%,transparent);
+  }
+  .sticky-inner{max-width:640px;margin:0 auto}
+  .wa-big{
+    width:100%;border:0;border-radius:18px;
+    background:var(--wa);color:#fff;
+    font-size:20px;font-weight:900;padding:15px 18px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 14px 30px rgba(23,138,68,.35);
+    transition:background .15s ease,transform .1s ease;
+  }
+  .wa-big:hover{background:var(--wa-dark)}
+  .wa-big:active{transform:scale(.99)}
+  .wa-big svg{width:26px;height:26px;fill:#fff;flex:none}
+  .wa-count{
+    background:#fff;color:var(--wa-dark);
+    border-radius:999px;min-width:30px;height:30px;
+    display:none;place-items:center;
+    font-size:16px;font-weight:900;padding:0 8px;
+  }
+  .wa-count.show{display:grid}
+
+  /* نافذة ملخص الطلب */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(6,26,21,.55);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--surface);color:var(--ink);
+    width:100%;max-width:560px;
+    border-radius:26px 26px 0 0;
+    padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:86vh;overflow:auto;
+  }
+  @media (min-width:720px){
+    .overlay{align-items:center;padding:20px}
+    .sheet{border-radius:26px}
+  }
+  .sheet h2{font-size:24px}
+  .sheet .demo-note{
+    background:var(--surface2);border-radius:14px;
+    padding:14px 16px;font-size:15px;margin:14px 0;
+  }
+  .sheet ul{list-style:none;margin:0;padding:0}
+  .sheet li{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:11px 2px;border-bottom:1px solid var(--line);
+    font-size:16px;font-weight:700;
+  }
+  .sheet li span:last-child{color:var(--brand);font-weight:900;white-space:nowrap}
+  .sheet .total{
+    display:flex;justify-content:space-between;
+    font-size:19px;font-weight:900;padding:14px 2px 4px;
+  }
+  .sheet .empty{color:var(--muted);font-size:16px;padding:8px 0}
+  .sheet-actions{display:grid;gap:10px;margin-top:18px}
+  .btn-primary{
+    border:0;border-radius:14px;background:var(--wa);color:#fff;
+    font-size:17px;font-weight:900;padding:13px;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .btn-primary svg{width:22px;height:22px;fill:#fff}
+  .btn-ghost{
+    border:1.5px solid var(--line);border-radius:14px;background:transparent;
+    color:var(--ink);font-size:16px;font-weight:800;padding:11px;
+  }
+
+  /* تنبيه سريع */
+  .toast{
+    position:fixed;right:16px;left:16px;z-index:45;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:520px;margin:0 auto;
+    background:var(--ink);color:var(--bg);
+    border-radius:16px;padding:14px 18px;
+    font-size:15px;font-weight:700;text-align:center;
+    opacity:0;transform:translateY(12px);pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">نموذج تجريبي خيالي <span>، المنتجات والأسعار للعرض فقط</span></div>
+
+<header>
+  <div class="wrap">
+    <div class="shop-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 5.6 4h12.8L20 10.5"/><path d="M4 10.5a2.8 2.8 0 0 0 5.3 0 2.8 2.8 0 0 0 5.4 0 2.8 2.8 0 0 0 5.3 0"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg>
+    </div>
+    <h1>محل النور للأدوات المنزلية</h1>
+    <p class="tagline">أدوات مطبخ وبيت بأسعار واضحة. اختر ما يعجبك واطلبه في واتساب، بدون حساب وبدون تعقيد.</p>
+    <div class="info-row">
+      <span class="info-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        طرابلس
+      </span>
+      <span class="info-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        من 9 صباحاً إلى 9 مساءً
+      </span>
+    </div>
+    <span class="badge">نموذج تجريبي خيالي</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-label="طريقة الطلب">
+    <h2>الطلب في 3 خطوات</h2>
+    <p class="section-note">هكذا يطلب الزبون من صفحتك، من أول ضغطة حتى تأكيد الطلب.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div><strong>اختر المنتج</strong><p>تصفح المنتجات والأسعار في هذه الصفحة.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div><strong>اضغط زر الطلب</strong><p>يفتح واتساب المحل ورسالة الطلب جاهزة.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div><strong>أكد في واتساب</strong><p>اتفق على التوصيل والدفع مع المحل مباشرة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="المنتجات">
+    <h2>منتجات المحل</h2>
+    <p class="section-note">أسعار تجريبية بالدينار الليبي. اضغط زر الطلب تحت أي منتج لتجربة النموذج.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-label="ملاحظة النموذج">
+    <div class="notice">
+      <strong>هذا نموذج تجريبي خيالي</strong>
+      <p>اسم المحل والمنتجات والأسعار هنا للعرض فقط. عند الاستخدام الحقيقي نستبدل الصور والأسعار ورقم واتساب ببيانات محلك، ويصبح الرابط جاهزاً ترسله لزبائنك.</p>
+    </div>
+  </section>
+
+  <section aria-label="لمن يناسب هذا النموذج">
+    <h2>لمن يناسب هذا النموذج؟</h2>
+    <p class="section-note">لا تحتاج موقعاً كاملاً. رابط واحد يكفي، ومن عنده موقع يقدر يضيف الصفحة داخله.</p>
+    <div class="fits">
+      <div class="fit">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 5.6 4h12.8L20 10.5"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4h5v4"/></svg>
+        <strong>أصحاب المحلات</strong>
+        <p>صفحة منتجات بأسعار واضحة، والطلب يصلك في واتساب المحل.</p>
+      </div>
+      <div class="fit">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>
+        <strong>من يبيع من البيت</strong>
+        <p>بدون محل وبدون موقع. رابط ترسله في فيسبوك أو واتساب ويطلب منه الزبون.</p>
+      </div>
+      <div class="fit">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+        <strong>من عنده موقع</strong>
+        <p>تضاف الصفحة داخل موقعك الحالي، أو تعمل وحدها كرابط مستقل.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>محل النور للأدوات المنزلية</strong><br>
+    طرابلس ، من 9 صباحاً إلى 9 مساءً<br>
+    نموذج تجريبي خيالي للعرض فقط
+  </footer>
+
+</main>
+
+<div class="sticky-cta">
+  <div class="sticky-inner">
+    <button class="wa-big" id="waBig" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.3a8.08 8.08 0 1 1 6.88 3.8zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+      اطلب في واتساب
+      <span class="wa-count" id="waCount">0</span>
+    </button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle">ملخص طلبك</h2>
+    <div class="demo-note">
+      <strong>تنبيه تجريبي:</strong> هذا الزر لا يتصل برقم حقيقي. في النسخة الحقيقية يفتح واتساب المحل مباشرة، والرسالة فيها اسم المنتج وسعره جاهزة للإرسال.
+    </div>
+    <div id="sheetBody"></div>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="sheetWa" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.3a8.08 8.08 0 1 1 6.88 3.8zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+        إرسال الطلب في واتساب
+      </button>
+      <button class="btn-ghost" id="sheetClose" type="button">إغلاق ومتابعة التصفح</button>
+      <button class="btn-ghost" id="sheetClear" type="button">مسح الطلب والبدء من جديد</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.3a8.08 8.08 0 1 1 6.88 3.8zm4.44-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>';
+
+  function icon(paths, color){
+    return '<svg viewBox="0 0 64 64" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+  }
+
+  var products = [
+    { name:"طقم أكواب زجاج 6 قطع", price:35, art:"art-1",
+      svg:icon('<path d="M14 14h13l-2 34H16L14 14z"/><path d="M37 14h13l-2 34H39L37 14z"/><path d="M15.5 26h10"/><path d="M38.5 26h10"/>',"#0c6b58") },
+    { name:"قدر طبخ متوسط", price:85, art:"art-2",
+      svg:icon('<path d="M12 24h40l-3 26H15L12 24z"/><path d="M10 24h44"/><path d="M24 24c0-6 16-6 16 0"/><path d="M6 30h6"/><path d="M52 30h6"/>',"#b06a12") },
+    { name:"مقلاة غير لاصقة", price:55, art:"art-3",
+      svg:icon('<ellipse cx="26" cy="34" rx="18" ry="9"/><path d="M8 34v5c0 5 8 9 18 9s18-4 18-9v-5"/><path d="M43 31l15-7"/>',"#3a4f8f") },
+    { name:"طقم ملاعق وشوك", price:25, art:"art-4",
+      svg:icon('<ellipse cx="20" cy="16" rx="6" ry="9"/><path d="M20 25v27"/><path d="M38 8v12"/><path d="M45 8v12"/><path d="M38 20h7v6c0 3-7 3-7 0v-6z"/><path d="M41.5 29v23"/>',"#a63d3d") },
+    { name:"صندوق تخزين بلاستيك", price:20, art:"art-5",
+      svg:icon('<path d="M10 22h44l-4 30H14L10 22z"/><path d="M7 14h50v8H7z"/><path d="M25 36h14"/>',"#4a7a24") },
+    { name:"إبريق شاي", price:40, art:"art-6",
+      svg:icon('<path d="M20 26h24l3 24H17L20 26z"/><path d="M20 30 8 22l3 12"/><path d="M44 30c7 0 9 5 7 10-1.6 4-5 6-8 6"/><path d="M26 26c0-5 12-5 12 0"/><circle cx="32" cy="18" r="3"/>',"#6d3fa0") },
+    { name:"سلة غسيل", price:30, art:"art-7",
+      svg:icon('<path d="M12 20h40l-5 32H17L12 20z"/><path d="M9 20h46"/><path d="M23 30v14"/><path d="M32 30v14"/><path d="M41 30v14"/>',"#1f6f6f") },
+    { name:"منظم مطبخ", price:18, art:"art-8",
+      svg:icon('<rect x="12" y="12" width="40" height="40" rx="4"/><path d="M12 26h40"/><path d="M12 39h40"/><path d="M32 12v40"/>',"#96690f") }
+  ];
+
+  var grid = document.getElementById("grid");
+  var order = {}; // index -> count
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  function orderCount(){
+    var n = 0;
+    for (var k in order) n += order[k];
+    return n;
+  }
+
+  function refreshCount(){
+    var n = orderCount();
+    var badge = document.getElementById("waCount");
+    badge.textContent = n;
+    badge.classList.toggle("show", n > 0);
+  }
+
+  products.forEach(function(p, i){
+    var card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="card-art '+p.art+'">'+p.svg+'</div>'+
+      '<div class="card-body">'+
+        '<h3>'+p.name+'</h3>'+
+        '<p class="price">'+p.price+' <small>د.ل</small></p>'+
+        '<button class="order-btn" type="button" data-i="'+i+'">'+WA_ICON+'<span>اطلب هذا المنتج</span></button>'+
+      '</div>';
+    grid.appendChild(card);
+  });
+
+  grid.addEventListener("click", function(e){
+    var btn = e.target.closest(".order-btn");
+    if (!btn) return;
+    var i = Number(btn.getAttribute("data-i"));
+    order[i] = (order[i] || 0) + 1;
+    refreshCount();
+    btn.classList.add("added");
+    btn.querySelector("span").textContent = "أضيف إلى طلبك (" + order[i] + ")";
+    showToast("أضيف " + products[i].name + " إلى طلبك. هذا نموذج تجريبي، والزر لا يتصل برقم حقيقي.");
+  });
+
+  var overlay = document.getElementById("overlay");
+  var sheetBody = document.getElementById("sheetBody");
+
+  function renderSheet(){
+    var keys = Object.keys(order);
+    if (!keys.length){
+      sheetBody.innerHTML = '<p class="empty">طلبك فارغ حتى الآن. اختر منتجاً من الصفحة واضغط زر الطلب تحته، وسيظهر هنا.</p>';
+      return;
+    }
+    var total = 0, rows = "";
+    keys.forEach(function(k){
+      var p = products[k], qty = order[k];
+      total += p.price * qty;
+      rows += '<li><span>'+p.name+(qty>1 ? ' × '+qty : '')+'</span><span>'+(p.price*qty)+' د.ل</span></li>';
+    });
+    sheetBody.innerHTML = '<ul>'+rows+'</ul><div class="total"><span>المجموع</span><span>'+total+' د.ل</span></div>';
+  }
+
+  function openSheet(){ toast.classList.remove("show"); clearTimeout(toastTimer); renderSheet(); overlay.classList.add("open"); }
+  function closeSheet(){ overlay.classList.remove("open"); }
+
+  document.getElementById("waBig").addEventListener("click", openSheet);
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
+  document.getElementById("sheetWa").addEventListener("click", function(){
+    showToast("تنبيه تجريبي: في النسخة الحقيقية يفتح هذا الزر واتساب المحل ورسالة الطلب جاهزة.");
+  });
+
+  document.getElementById("sheetClear").addEventListener("click", function(){
+    order = {};
+    refreshCount();
+    var btns = grid.querySelectorAll(".order-btn");
+    btns.forEach(function(b){
+      b.classList.remove("added");
+      b.querySelector("span").textContent = "اطلب هذا المنتج";
+    });
+    renderSheet();
+    showToast("تم مسح الطلب. ابدأ من جديد متى شئت.");
+  });
+})();
+</script>
+</body>
+</html>
