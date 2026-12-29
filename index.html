@@ -59,7 +59,7 @@
     padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   body.no-scroll{overflow:hidden}
-  button,input,textarea{font-family:inherit}
+  button,input,textarea,select{font-family:inherit}
   button{cursor:pointer;min-height:44px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
@@ -70,6 +70,12 @@
     padding:9px 16px;
   }
   .demo-bar span{font-weight:600}
+
+  /* شريط الإعلان */
+  .announce-bar{
+    text-align:center;font-weight:800;font-size:16px;line-height:1.6;
+    padding:11px 18px;overflow-wrap:anywhere;
+  }
 
   /* الترويسة */
   header{
@@ -310,14 +316,14 @@
   .editor-intro{color:var(--muted);margin:4px 0 16px}
   .field{display:grid;gap:6px;margin-bottom:14px;min-width:0}
   .field label{font-size:15px;font-weight:900;line-height:1.5}
-  .field input,.field textarea{
+  .field input,.field textarea,.field select{
     width:100%;min-width:0;min-height:48px;
     border:1.5px solid var(--line);border-radius:13px;
     background:var(--surface);color:var(--ink);
     font-size:16px;padding:10px 13px;line-height:1.6;
   }
   .field textarea{min-height:52px;resize:vertical}
-  .field input:focus,.field textarea:focus{
+  .field input:focus,.field textarea:focus,.field select:focus{
     outline:3px solid var(--surface2);border-color:var(--brand);
   }
   .hint{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
@@ -352,6 +358,22 @@
     .product-fields{grid-template-columns:1fr}
     .product-fields .wide{grid-column:auto}
   }
+  .color-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .color-control{display:flex;gap:8px;align-items:stretch}
+  .color-control input[type="color"]{
+    width:58px;flex:none;padding:4px;cursor:pointer;
+  }
+  .color-control .hex-input{
+    direction:ltr;text-align:left;text-transform:uppercase;
+    font-size:15px;font-weight:800;letter-spacing:.5px;
+  }
+  .ann-preview{
+    border-radius:14px;padding:12px 16px;margin-bottom:14px;
+    text-align:center;font-weight:800;font-size:16px;line-height:1.6;
+    overflow-wrap:anywhere;border:1px solid var(--line);
+  }
+  .ann-auto{width:100%;margin-bottom:14px;background:var(--surface)}
+  .ann-warning{color:var(--danger);font-weight:800;font-size:14px;margin:0 0 14px}
   .link-field{
     direction:ltr;text-align:left;font-size:13px !important;
     overflow-wrap:anywhere;
@@ -388,6 +410,8 @@
 </style>
 </head>
 <body>
+
+<div class="announce-bar" id="announceBar" role="region" aria-label="إعلان المتجر" style="background:#b42318;color:#ffffff"><span id="announceText">توصيل داخل طرابلس اليوم نفسه للطلبات قبل الساعة 6 مساءً</span></div>
 
 <div class="demo-bar" id="demoBar">نموذج تجريبي خيالي <span>، المنتجات والأسعار للعرض فقط</span></div>
 
@@ -471,7 +495,7 @@
   <section aria-label="ملاحظة النموذج" id="demoNotice">
     <div class="notice">
       <strong>هذا نموذج تجريبي خيالي</strong>
-      <p>اسم المحل والمنتجات والأسعار هنا للعرض فقط. لتجربة التعديل اضغط تعديل المتجر أسفل الصفحة. رمز النموذج هو 1234. بعد التعديل انسخ رابط الزبائن وشاركه معهم.</p>
+      <p>اسم المحل والمنتجات والأسعار هنا للعرض فقط. شريط الإعلان أعلى الصفحة تقدر تغير نصه ولونه بأي لون تختاره من المحرر. لتجربة التعديل اضغط تعديل المتجر أسفل الصفحة. رمز النموذج هو 1234. بعد التعديل انسخ رابط الزبائن وشاركه معهم.</p>
     </div>
   </section>
 
@@ -578,6 +602,41 @@
           </div>
         </div>
 
+        <h3 class="editor-subtitle">شريط الإعلان</h3>
+        <div class="ann-preview" id="annPreview">معاينة شريط الإعلان</div>
+        <div class="editor-grid">
+          <div class="field">
+            <label for="edAnnEnabled">إظهار الشريط</label>
+            <select id="edAnnEnabled">
+              <option value="1">إظهار الشريط أعلى الصفحة</option>
+              <option value="0">إخفاء الشريط</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edAnnText">نص الإعلان</label>
+            <input id="edAnnText" type="text" maxlength="120" autocomplete="off" placeholder="مثال: توصيل اليوم داخل طرابلس">
+          </div>
+        </div>
+        <div class="color-row">
+          <div class="field">
+            <label for="edAnnBg">لون خلفية الشريط</label>
+            <div class="color-control">
+              <input id="edAnnBg" type="color" value="#b42318" aria-label="اختيار لون خلفية شريط الإعلان">
+              <input class="hex-input" id="edAnnBgHex" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="#B42318" aria-label="رمز لون خلفية شريط الإعلان">
+            </div>
+          </div>
+          <div class="field">
+            <label for="edAnnFg">لون نص الشريط</label>
+            <div class="color-control">
+              <input id="edAnnFg" type="color" value="#ffffff" aria-label="اختيار لون نص شريط الإعلان">
+              <input class="hex-input" id="edAnnFgHex" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="#FFFFFF" aria-label="رمز لون نص شريط الإعلان">
+            </div>
+          </div>
+        </div>
+        <p class="hint" style="margin-bottom:12px">اضغط مربع اللون واختر أي لون تريده، بدون حدود. أو اكتب رمز اللون بنفسك مثل ‎#0C6B58‎.</p>
+        <p class="ann-warning" id="annWarning" role="alert" hidden>تنبيه: لون النص قريب من لون الخلفية وقد يصعب قراءته. جرّب لوناً أفتح أو أغمق.</p>
+        <button class="btn-ghost ann-auto" id="annAutoText" type="button">اختيار لون نص واضح تلقائياً</button>
+
         <h3 class="editor-subtitle">المنتجات</h3>
         <div id="editorProducts"></div>
         <button class="btn-add" id="addProduct" type="button">إضافة منتج جديد</button>
@@ -642,6 +701,7 @@
     city:"طرابلس",
     hours:"من 9 صباحاً إلى 9 مساءً",
     whatsapp:"",
+    announcement:{ text:"توصيل داخل طرابلس اليوم نفسه للطلبات قبل الساعة 6 مساءً", bg:"#b42318", fg:"#ffffff", enabled:true },
     passHash:DEFAULT_PASS_HASH,
     products:[
       { name:"طقم أكواب زجاج 6 قطع", price:35, desc:"أكواب زجاجية للاستعمال اليومي.", art:0, glyph:0 },
@@ -709,6 +769,24 @@
     });
   }
 
+  function cleanColor(value, fallback){
+    var color = String(value == null ? "" : value).trim().toLowerCase();
+    if (/^#[0-9a-f]{3}$/.test(color)) {
+      color = "#" + color[1] + color[1] + color[2] + color[2] + color[3] + color[3];
+    }
+    return /^#[0-9a-f]{6}$/.test(color) ? color : fallback;
+  }
+
+  function sanitizeAnnouncement(raw){
+    raw = raw && typeof raw === "object" ? raw : {};
+    return {
+      text:cleanText(raw.text, 120),
+      bg:cleanColor(raw.bg, "#b42318"),
+      fg:cleanColor(raw.fg, "#ffffff"),
+      enabled:raw.enabled !== false
+    };
+  }
+
   function sanitizeShop(raw){
     if (!raw || typeof raw !== "object" || !Array.isArray(raw.products)) return null;
     var products = raw.products.slice(0, MAX_PRODUCTS).map(function(item, index){
@@ -734,6 +812,7 @@
       city:cleanText(raw.city, 40),
       hours:cleanText(raw.hours, 60),
       whatsapp:whatsapp,
+      announcement:sanitizeAnnouncement(raw.announcement),
       passHash:/^[a-f0-9]{64}$/.test(String(raw.passHash || "")) ? String(raw.passHash) : DEFAULT_PASS_HASH,
       products:products
     };
@@ -746,6 +825,7 @@
       c:data.city,
       h:data.hours,
       w:data.whatsapp,
+      a:[data.announcement.text, data.announcement.bg, data.announcement.fg, data.announcement.enabled ? 1 : 0],
       k:data.passHash,
       i:data.products.map(function(p){
         return { n:p.name, p:p.price, d:p.desc, a:p.art, g:p.glyph };
@@ -783,6 +863,9 @@
         city:payload.c,
         hours:payload.h,
         whatsapp:payload.w,
+        announcement:Array.isArray(payload.a) ? {
+          text:payload.a[0], bg:payload.a[1], fg:payload.a[2], enabled:payload.a[3] !== 0
+        } : null,
         passHash:payload.k,
         products:payload.i.map(function(p){
           p = p && typeof p === "object" ? p : {};
@@ -1006,6 +1089,12 @@
     document.getElementById("shopHours").textContent = shop.hours;
     document.getElementById("cityChip").hidden = !shop.city;
     document.getElementById("hoursChip").hidden = !shop.hours;
+    var announcement = shop.announcement || sanitizeAnnouncement(null);
+    var announceBar = document.getElementById("announceBar");
+    announceBar.hidden = !announcement.enabled || !announcement.text;
+    announceBar.style.background = announcement.bg;
+    announceBar.style.color = announcement.fg;
+    document.getElementById("announceText").textContent = announcement.text;
     document.getElementById("demoBar").hidden = !isDemo;
     document.getElementById("demoBadge").hidden = !isDemo;
     document.getElementById("demoNotice").hidden = !isDemo;
@@ -1268,11 +1357,51 @@
     });
   }
 
+  function colorLuminance(hex){
+    var channels = [1, 3, 5].map(function(at){
+      var value = parseInt(hex.slice(at, at + 2), 16) / 255;
+      return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  }
+
+  function readAnnouncementEditor(){
+    var bgHex = document.getElementById("edAnnBgHex").value;
+    var fgHex = document.getElementById("edAnnFgHex").value;
+    return {
+      text:cleanText(document.getElementById("edAnnText").value, 120),
+      bg:cleanColor(bgHex, document.getElementById("edAnnBg").value),
+      fg:cleanColor(fgHex, document.getElementById("edAnnFg").value),
+      enabled:document.getElementById("edAnnEnabled").value === "1"
+    };
+  }
+
+  function updateAnnouncementPreview(){
+    var announcement = readAnnouncementEditor();
+    var preview = document.getElementById("annPreview");
+    preview.textContent = announcement.enabled && announcement.text
+      ? announcement.text
+      : "الشريط مخفي. اكتب نص الإعلان واختر إظهار الشريط حتى يراه الزبائن.";
+    preview.style.background = announcement.bg;
+    preview.style.color = announcement.fg;
+    var light = Math.max(colorLuminance(announcement.bg), colorLuminance(announcement.fg));
+    var dark = Math.min(colorLuminance(announcement.bg), colorLuminance(announcement.fg));
+    document.getElementById("annWarning").hidden = (light + 0.05) / (dark + 0.05) >= 3;
+  }
+
   function fillEditor(){
     document.getElementById("edShopName").value = shop.name;
     document.getElementById("edCity").value = shop.city;
     document.getElementById("edHours").value = shop.hours;
     document.getElementById("edWhatsapp").value = shop.whatsapp;
+    var announcement = shop.announcement || sanitizeAnnouncement(null);
+    document.getElementById("edAnnEnabled").value = announcement.enabled ? "1" : "0";
+    document.getElementById("edAnnText").value = announcement.text;
+    document.getElementById("edAnnBg").value = announcement.bg;
+    document.getElementById("edAnnBgHex").value = announcement.bg.toUpperCase();
+    document.getElementById("edAnnFg").value = announcement.fg;
+    document.getElementById("edAnnFgHex").value = announcement.fg.toUpperCase();
+    updateAnnouncementPreview();
     document.getElementById("edNewPasscode").value = "";
     customerLinkInput.value = customerLink();
     resetConfirm.hidden = true;
@@ -1306,6 +1435,35 @@
       passcodeError.textContent = "تعذر التحقق من الرمز في هذا المتصفح. افتح الصفحة من رابط آمن وحاول مرة أخرى.";
       passcodeError.hidden = false;
     });
+  });
+
+  ["edAnnEnabled", "edAnnText"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", updateAnnouncementPreview);
+    document.getElementById(id).addEventListener("change", updateAnnouncementPreview);
+  });
+  [["edAnnBg", "edAnnBgHex"], ["edAnnFg", "edAnnFgHex"]].forEach(function(pair){
+    var picker = document.getElementById(pair[0]);
+    var hex = document.getElementById(pair[1]);
+    picker.addEventListener("input", function(){
+      hex.value = picker.value.toUpperCase();
+      updateAnnouncementPreview();
+    });
+    hex.addEventListener("input", function(){
+      var color = cleanColor(hex.value, "");
+      if (color) picker.value = color;
+      updateAnnouncementPreview();
+    });
+    hex.addEventListener("change", function(){
+      hex.value = cleanColor(hex.value, picker.value).toUpperCase();
+      updateAnnouncementPreview();
+    });
+  });
+  document.getElementById("annAutoText").addEventListener("click", function(){
+    var bg = readAnnouncementEditor().bg;
+    var fg = colorLuminance(bg) > 0.35 ? "#111111" : "#ffffff";
+    document.getElementById("edAnnFg").value = fg;
+    document.getElementById("edAnnFgHex").value = fg.toUpperCase();
+    updateAnnouncementPreview();
   });
 
   document.getElementById("addProduct").addEventListener("click", function(){
@@ -1393,6 +1551,7 @@
         city:cleanText(document.getElementById("edCity").value, 40),
         hours:cleanText(document.getElementById("edHours").value, 60),
         whatsapp:whatsapp,
+        announcement:readAnnouncementEditor(),
         passHash:shop.passHash,
         products:products
       }
