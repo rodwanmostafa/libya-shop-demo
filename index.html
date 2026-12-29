@@ -192,9 +192,17 @@
     background:var(--surface);border:1px solid var(--line);
     border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
   }
-  .fit svg{width:34px;height:34px;stroke:var(--brand);margin-bottom:10px}
+  .fit svg{display:block;width:34px;height:34px;stroke:var(--brand);margin-bottom:10px}
   .fit strong{display:block;font-size:17px;margin-bottom:4px}
   .fit p{margin:0;color:var(--muted);font-size:15px}
+
+  /* طرق الدفع */
+  .pay-badge{
+    display:inline-block;border-radius:999px;
+    background:var(--surface2);color:var(--brand);
+    font-size:13px;font-weight:900;padding:2px 12px;margin-bottom:10px;
+  }
+  .pay-badge.soon{background:var(--accent);color:var(--accent-ink)}
 
   footer{
     margin-top:34px;padding:24px 0 8px;
@@ -399,6 +407,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
         <span id="shopHours">من 9 صباحاً إلى 9 مساءً</span>
       </span>
+      <span class="info-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+        <span>الدفع في واتساب الآن، وطرق أخرى قريباً</span>
+      </span>
     </div>
     <span class="badge" id="demoBadge">نموذج تجريبي خيالي</span>
   </div>
@@ -429,6 +441,31 @@
     <h2>منتجات المحل</h2>
     <p class="section-note" id="productsNote">أسعار تجريبية بالدينار الليبي. حدد الكمية تحت كل منتج لتجربة الطلب.</p>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-label="طرق الدفع">
+    <h2>طرق الدفع</h2>
+    <p class="section-note">تقدر تطلب اليوم من ليبيا. وسنضيف طرق دفع أخرى لاحقاً حتى يختار كل زبون ما يناسبه.</p>
+    <div class="fits">
+      <div class="fit">
+        <span class="pay-badge">الآن</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        <strong>الاتفاق في واتساب</strong>
+        <p>أرسل طلبك واتفق مع المحل على الدفع والتوصيل مباشرة.</p>
+      </div>
+      <div class="fit">
+        <span class="pay-badge soon">قريباً</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg>
+        <strong>طرق دفع أخرى لاحقاً</strong>
+        <p>سنضيف خيارات دفع إضافية تناسب الزبائن في ليبيا، وسيظهر كل خيار هنا عند تفعيله.</p>
+      </div>
+      <div class="fit">
+        <span class="pay-badge">في ليبيا</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <strong>مصمم للزبائن في ليبيا</strong>
+        <p>الأسعار بالدينار الليبي والطلب في واتساب، بدون حساب وبدون تعقيد.</p>
+      </div>
+    </div>
   </section>
 
   <section aria-label="ملاحظة النموذج" id="demoNotice">
@@ -793,11 +830,38 @@
     } catch (error) {}
   }
 
+  function pageBaseUrl(){
+    var pathname = String(window.location.pathname || "/");
+    // On some hosts pathname is already the full page address
+    // (https://host/path). Use it as-is instead of prepending the
+    // origin again, which produced https://hosthttps://host/path.
+    if (/^https?:\/\//i.test(pathname)) {
+      return pathname.split("#")[0].split("?")[0];
+    }
+    if (/^\/\/[^\/]+\.[^\/]+\//.test(pathname)) {
+      return window.location.protocol + pathname.split("#")[0].split("?")[0];
+    }
+    var host = String(window.location.host || "");
+    if (host && pathname.indexOf(host + "/") === 0) {
+      pathname = pathname.slice(host.length);
+    }
+    // Path may embed an absolute address: /https://host/path
+    var embeddedAt = pathname.search(/https?:\/\//);
+    if (embeddedAt >= 0) {
+      return pathname.slice(embeddedAt).split("#")[0].split("?")[0];
+    }
+    // Or with a collapsed slash: /https:/host/path
+    var collapsed = pathname.match(/\/https?:\/([a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?)$/i);
+    if (collapsed) {
+      return (/\/https:/i.test(pathname) ? "https://" : "http://") + collapsed[1];
+    }
+    var origin = window.location.origin;
+    if (pathname.charAt(0) !== "/") pathname = "/" + pathname;
+    return origin && origin !== "null" ? origin + pathname : pathname;
+  }
+
   function customerLink(){
-    var base = window.location.origin && window.location.origin !== "null"
-      ? window.location.origin + window.location.pathname
-      : window.location.pathname;
-    return base + "#s=" + encodeShop(shop);
+    return pageBaseUrl() + "#s=" + encodeShop(shop);
   }
 
   function updateAddressHash(){
@@ -990,7 +1054,7 @@
       sheetNote.textContent = "رقم واتساب غير مضبوط بعد. افتح تعديل المتجر، وأدخل رقم واتساب، ثم انسخ رابط الزبائن الجديد وشاركه.";
       sheetWaLabel.textContent = "فتح تعديل المتجر";
     } else {
-      sheetNote.textContent = "راجع طلبك، ثم أرسله إلى واتساب المحل. ستكتب اسمك وعنوانك داخل الرسالة.";
+      sheetNote.textContent = "راجع طلبك، ثم أرسله إلى واتساب المحل. ستكتب اسمك وعنوانك داخل الرسالة. الدفع تتفق عليه مع المحل في واتساب حالياً، وطرق دفع أخرى ستضاف لاحقاً.";
       sheetWaLabel.textContent = "إرسال الطلب في واتساب";
     }
     if (!keys.length) {
@@ -1053,7 +1117,7 @@
     }
     var url = "https://wa.me/" + shop.whatsapp + "?text=" + encodeURIComponent(orderMessage());
     var opened = window.open(url, "_blank", "noopener");
-    if (!opened) window.location.href = url;
+    if (!opened) window.location.assign(url);
   }
 
   document.getElementById("waBig").addEventListener("click", function(){
